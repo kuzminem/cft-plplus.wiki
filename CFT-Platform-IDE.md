@@ -33,3 +33,147 @@ CFT Platform IDE позволяет содержать исходный код �
 Обратите внимание, что выполнение действий над папками означает выполнить указанное действие над всеми файлами (для которых данное действие применимо) во всех вложенных подпапках.
 
 И наоборот, например, при возникновении ошибки компиляции декоратор Ошибка будет показан на всех папках содержащих объект имеющий ошибку.
+
+Файлы объектов модели.
+
+Кодировка файлов проекта может быть Cp1251, UTF-8. 
+
+`TBP` &mdash; исходный код свойств и атрибутов ТБП.
+```
+@entity('ACCOUNT')
+
+@name('Счета')
+
+abstract class ACCOUNT {
+
+    @name('Наименование') NAME [SBRF_NAME];
+
+}
+```
+
+`PLP` &mdash; исходный код операции.
+```
+class AC_FIN;
+
+@name('Наименование операции')
+
+method EDIT_AUTO is
+
+    -- Секция Переменные
+
+    @Name('V1') public V1 [STRING_2];
+
+ 
+
+    -- Секция Локальные описания
+
+    var2 string;
+
+     
+
+    public procedure p3 is begin null; end;
+
+     
+
+    function f2 return string is begin return null; end;
+
+ 
+
+    -- Секции Параметры, Проверка, Тело
+
+    EDIT_AUTO (
+
+            @Name('Наименование параметра 1') p_name      [SBRF_NAME] := null,
+
+            @Name('Наименование параметра 2') p_main_v_id [ACCNUM]    default null
+
+        ) return [AC_FIN] is
+
+     
+
+        -- Проверка
+
+        validate is
+
+        begin
+
+            if P_MESSAGE = 'DEFAULT' then
+
+                p_name        := this.[NAME];
+
+                p_main_v_id := this.[MAIN_V_ID];
+
+            end if;
+
+        end;
+
+         
+
+        -- Тело
+
+        execute is
+
+        begin
+
+            [NAME]        := p_name;
+
+            [MAIN_V_ID] := p_main_v_id;
+
+        end;
+
+     
+
+    end; -- конец секций Параметры, Проверка, Тело
+
+end; -- конец method EDIT_AUTO
+```
+
+`MP` &mdash; экранная форма операции.
+
+XML-файл разметки экранной формы, изменяемый через редактор экранных форм по типу WYSIWYG.
+
+`MCS` &mdash; клиент-скрипт операции.
+
+Файл на языке VBScript, содержащий код, выполняемый на компьютере конечного пользователя, работающего с операцией.
+```
+Public Function Main(LastControl)
+
+    If LastControl Is Nothing Then
+
+        ' Действия при загрузке формы
+
+    Else
+
+        ' Действия при потере фокуса валидируемого контрола LastControl
+
+    End If
+
+    Main = True 'Результат валидатора (True, False, NULL)
+
+End Function
+```
+
+`VW` &mdash; исходный код прелставления.
+```
+class AC_FIN;
+
+@name('Открытые счета только номер')
+
+view VW_CRIT_AC_FIN_SHORT {
+
+   type main is
+
+     select A1(
+
+        A1.[MAIN_V_ID] : C_MAIN_V_ID,
+
+        A1.[NAME]      : C_NAME
+
+      ) in ::[AC_FIN]
+
+}
+```
+
+`VP` &mdash; параметры представления.
+
+Представляет собой XML-файл, который редактируется не напрямую, а через UI-элементы редактора представлений.
