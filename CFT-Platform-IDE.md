@@ -153,7 +153,7 @@ Public Function Main(LastControl)
 End Function
 ```
 
-`VW` &mdash; исходный код прелставления.
+`VW` &mdash; исходный код представления.
 ```
 class AC_FIN;
 
