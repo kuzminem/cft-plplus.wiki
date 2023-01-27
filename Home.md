@@ -6,3 +6,4 @@
 4. [Инструменты (АРМы)](https://github.com/kuzminem/cft-plplus/wiki/%D0%98%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B-(%D0%90%D0%A0%D0%9C%D1%8B))
 5. [ЦФТ-Навигатор](https://github.com/kuzminem/cft-plplus/wiki/%D0%A6%D0%A4%D0%A2-%D0%9D%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80)
 6. [CFT Platform IDE](https://github.com/kuzminem/cft-plplus/wiki/CFT-Platform-IDE)
+7. [Взаимодействие с БД (Deploy в БД)]()
